@@ -50,6 +50,8 @@ koh_robots_txt:
         allowed: true                   # false ⇒ Disallow: / for every named token
         agents: [GPTBot, OAI-SearchBot, ClaudeBot, Google-Extended, …]
         disallow: []                    # extra paths hidden from AI crawlers only
+        block_training: true            # Disallow: / for the training-only tokens below
+        training_agents: [GPTBot, ClaudeBot, Applebot-Extended, MistralAI-Training, CCBot]
 
     content_signal:
         search: true                    # may be indexed and linked
@@ -69,11 +71,20 @@ Disallow: /_mcp
 
 # AI crawlers, named explicitly.
 # A wildcard group is not read as a policy for these agents.
-User-agent: GPTBot
 User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
 …
 Content-Signal: ai-train=no, search=yes, ai-input=yes
 Allow: /
+Disallow: /admin
+Disallow: /_mcp
+
+# Crawlers used only for model training.
+User-agent: GPTBot
+User-agent: ClaudeBot
+…
+Content-Signal: ai-train=no, search=yes, ai-input=yes
+Disallow: /
 
 Sitemap: https://shop.example.com/sitemap.xml
 Agentmap: https://shop.example.com/.well-known/ard.json   # only with agentmaps set
@@ -89,6 +100,11 @@ Why the AI crawlers get their own group rather than being folded into `*`:
 several of them only honour a policy that names their product token, and
 scanners check for the tokens specifically. `User-agent: *` is not read as a
 statement about GPTBot.
+
+A named group replaces `*` for its crawlers, so the paths in `disallow` are
+repeated in it. Only tokens whose operator documents model training as their
+only use are shut out; Google-Extended, meta-externalagent and Amazonbot also
+feed answers to people and stay in the allowed group.
 
 Why the Content Signal also goes out as a header: `robots.txt` states a policy
 for a crawl, the header states it for the exact resource that was fetched —

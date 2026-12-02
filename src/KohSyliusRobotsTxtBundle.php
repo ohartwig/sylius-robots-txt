@@ -58,6 +58,15 @@ final class KohSyliusRobotsTxtBundle extends AbstractBundle
                             ->scalarPrototype()->end()
                             ->defaultValue(RobotsTxtGenerator::DEFAULT_AI_CRAWLERS)
                         ->end()
+                        ->booleanNode('block_training')
+                            ->defaultTrue()
+                            ->info('Disallow: / for the crawlers used only for model training (training_agents), in a group of their own.')
+                        ->end()
+                        ->arrayNode('training_agents')
+                            ->info('Product tokens used only for model training. Tokens with a second use that answers people do not belong here.')
+                            ->scalarPrototype()->end()
+                            ->defaultValue(RobotsTxtGenerator::DEFAULT_TRAINING_CRAWLERS)
+                        ->end()
                         ->arrayNode('disallow')
                             ->info('Extra paths hidden from AI crawlers only.')
                             ->scalarPrototype()->end()
@@ -101,6 +110,8 @@ final class KohSyliusRobotsTxtBundle extends AbstractBundle
         $builder->setParameter('koh_robots_txt.ai_crawlers.allowed', (bool) ($ai['allowed'] ?? true));
         $builder->setParameter('koh_robots_txt.ai_crawlers.agents', $ai['agents'] ?? []);
         $builder->setParameter('koh_robots_txt.ai_crawlers.disallow', $ai['disallow'] ?? []);
+        $builder->setParameter('koh_robots_txt.ai_crawlers.block_training', (bool) ($ai['block_training'] ?? true));
+        $builder->setParameter('koh_robots_txt.ai_crawlers.training_agents', $ai['training_agents'] ?? RobotsTxtGenerator::DEFAULT_TRAINING_CRAWLERS);
         $builder->setParameter('koh_robots_txt.content_signal.search', (bool) ($signal['search'] ?? true));
         $builder->setParameter('koh_robots_txt.content_signal.ai_input', (bool) ($signal['ai_input'] ?? true));
         $builder->setParameter('koh_robots_txt.content_signal.ai_train', (bool) ($signal['ai_train'] ?? false));
