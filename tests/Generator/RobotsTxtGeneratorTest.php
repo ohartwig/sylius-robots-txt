@@ -162,6 +162,36 @@ final class RobotsTxtGeneratorTest extends TestCase
     }
 
     /**
+     * A named group replaces `*` for its crawlers, so the paths hidden from
+     * everyone must be repeated there; until 1.2.0 they were dropped and the
+     * named AI crawlers were the only ones allowed into /admin.
+     */
+    public function testSharedPathsAreRepeatedInTheNamedGroup(): void
+    {
+        $body = (new RobotsTxtGenerator(aiCrawlers: ['OAI-SearchBot'], defaultDisallow: ['/admin', '/_mcp'], aiDisallow: ['/blog']))
+            ->generate($this->context());
+
+        self::assertStringContainsString("User-agent: OAI-SearchBot\nContent-Signal: ai-train=no, search=yes, ai-input=yes\nAllow: /\nDisallow: /admin\nDisallow: /_mcp\nDisallow: /blog", $body);
+    }
+
+    public function testTrainingOnlyCrawlersGetAGroupThatShutsThemOut(): void
+    {
+        $generator = new RobotsTxtGenerator(aiCrawlers: ['GPTBot', 'OAI-SearchBot', 'Google-Extended'], blockTraining: true);
+        $body = $generator->generate($this->context());
+
+        self::assertStringContainsString("User-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Applebot-Extended\nUser-agent: MistralAI-Training\nUser-agent: CCBot\nContent-Signal: ai-train=no, search=yes, ai-input=yes\nDisallow: /\n", $body);
+        self::assertStringContainsString("User-agent: OAI-SearchBot\nUser-agent: Google-Extended\nContent-Signal", $body);
+        self::assertSame(1, substr_count($body, 'User-agent: GPTBot'));
+    }
+
+    public function testTrainingTokensWithASecondUseAreNotBlockedByDefault(): void
+    {
+        foreach (['Google-Extended', 'meta-externalagent', 'Amazonbot'] as $token) {
+            self::assertNotContains($token, RobotsTxtGenerator::DEFAULT_TRAINING_CRAWLERS);
+        }
+    }
+
+    /**
      * Configuring no sitemaps must leave neither a dangling directive nor the
      * blank block that would have separated one. A robots.txt that ends in an
      * empty record is not something every parser forgives.

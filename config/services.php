@@ -38,6 +38,8 @@ return static function (ContainerConfigurator $container): void {
             param('koh_robots_txt.sitemaps'),
             param('koh_robots_txt.extra'),
             param('koh_robots_txt.agentmaps'),
+            param('koh_robots_txt.ai_crawlers.block_training'),
+            param('koh_robots_txt.ai_crawlers.training_agents'),
         ])
         ->public();
 

@@ -45,7 +45,25 @@ final class RobotsTxtGenerator
     ];
 
     /**
+     * Tokens whose operators document model training as their only use
+     * (read 2026-12-02). Training tokens with a second use that answers
+     * people - Google-Extended (Gemini grounding), meta-externalagent (also
+     * indexing), Amazonbot (also answers in Amazon products) - are not in it:
+     * shutting them out would also take the shop out of those answers.
+     *
+     * @var list<string>
+     */
+    public const DEFAULT_TRAINING_CRAWLERS = [
+        'GPTBot',
+        'ClaudeBot',
+        'Applebot-Extended',
+        'MistralAI-Training',
+        'CCBot',
+    ];
+
+    /**
      * @param list<string> $aiCrawlers
+     * @param list<string> $trainingCrawlers
      * @param list<string> $defaultDisallow
      * @param list<string> $aiDisallow
      * @param list<string> $sitemaps      absolute URLs or channel-relative paths
@@ -60,6 +78,8 @@ final class RobotsTxtGenerator
         private readonly array $sitemaps = ['/sitemap.xml'],
         private readonly string $extra = '',
         private readonly array $agentmaps = [],
+        private readonly bool $blockTraining = false,
+        private readonly array $trainingCrawlers = self::DEFAULT_TRAINING_CRAWLERS,
     ) {
     }
 
@@ -109,13 +129,30 @@ final class RobotsTxtGenerator
             contentSignal: $signal->toDirective(),
         )];
 
-        if ([] !== $this->aiCrawlers) {
+        $training = $this->blockTraining ? $this->trainingCrawlers : [];
+        $named = array_values(array_diff($this->aiCrawlers, $training));
+
+        if ([] !== $named) {
+            // A crawler that finds its own group ignores `*` entirely, so the
+            // paths hidden from every crawler have to be repeated here, or
+            // the named crawlers would be the only ones allowed into them.
             $groups[] = new UserAgentGroup(
-                userAgents: $this->aiCrawlers,
+                userAgents: $named,
                 allow: $this->aiCrawlersAllowed ? ['/'] : [],
-                disallow: $this->aiCrawlersAllowed ? $this->aiDisallow : ['/'],
+                disallow: $this->aiCrawlersAllowed
+                    ? array_values(array_unique([...$this->defaultDisallow, ...$this->aiDisallow]))
+                    : ['/'],
                 contentSignal: $signal->toDirective(),
                 comment: "AI crawlers, named explicitly.\nA wildcard group is not read as a policy for these agents.",
+            );
+        }
+
+        if ([] !== $training) {
+            $groups[] = new UserAgentGroup(
+                userAgents: $training,
+                disallow: ['/'],
+                contentSignal: $signal->toDirective(),
+                comment: 'Crawlers used only for model training.',
             );
         }
 
