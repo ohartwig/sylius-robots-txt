@@ -1,3 +1,9 @@
+## [1.3.0](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-robots-txt/compare/v1.2.0...v1.3.0) (2026-12-02)
+
+### :sparkles: Features
+
+* shut out training-only crawlers, keep shared disallows in the AI group ([0785660](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-robots-txt/commit/0785660d15bcc59c9b7d8a6cff261c3b19170628))
+
 ## [1.2.0](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-robots-txt/compare/v1.1.42...v1.2.0) (2026-11-25)
 
 ### :sparkles: Features
