@@ -1,3 +1,9 @@
+## [1.3.1](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-robots-txt/compare/v1.3.0...v1.3.1) (2026-12-04)
+
+### :repeat: Chores
+
+* **deps:** allow PHPUnit 13 beside 11.5 ([b38872b](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-robots-txt/commit/b38872bc1f601512ffba002486d43b29fefbec87))
+
 ## [1.3.0](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-robots-txt/compare/v1.2.0...v1.3.0) (2026-12-02)
 
 ### :sparkles: Features
