@@ -1,3 +1,9 @@
+## [1.3.2](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-robots-txt/compare/v1.3.1...v1.3.2) (2026-12-05)
+
+### :repeat: Chores
+
+* **deps:** update dependency phpstan/phpstan to ^2.4.0 ([3e3bf9d](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-robots-txt/commit/3e3bf9d24cdcaedb7435b438d34dbbca68ba47c1))
+
 ## [1.3.1](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-robots-txt/compare/v1.3.0...v1.3.1) (2026-12-04)
 
 ### :repeat: Chores
