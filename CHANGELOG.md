@@ -1,3 +1,13 @@
+## [1.3.3](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-robots-txt/compare/v1.3.2...v1.3.3) (2026-12-23)
+
+### :repeat: Continuous Integrations
+
+* GitHub token for the mirror from OpenBao ([9644c5a](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-robots-txt/commit/9644c5a58e213ed1649049d219acda2e9aff32cd))
+
+### :repeat: Chores
+
+* **deps:** update dependency phpstan/phpstan to ^2.4.1 ([dc2b33a](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-robots-txt/commit/dc2b33a5ef53a6c69210f59894a78ad29be48956))
+
 ## [1.3.2](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-robots-txt/compare/v1.3.1...v1.3.2) (2026-12-05)
 
 ### :repeat: Chores
